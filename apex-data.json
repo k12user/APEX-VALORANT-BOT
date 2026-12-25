@@ -1,0 +1,25 @@
+{
+  "players": {
+    "1291830211284959335": {
+      "matches": 1,
+      "wins": 1,
+      "losses": 0,
+      "roundsFor": 3,
+      "roundsAgainst": 1
+    }
+  },
+  "matches": [
+    {
+      "opponent": "text",
+      "map": "HAVEN",
+      "ourScore": 3,
+      "enemyScore": 1,
+      "result": "WIN",
+      "players": [
+        "1291830211284959335"
+      ],
+      "date": "2026-12-25T01:30:06.814Z"
+    }
+  ],
+  "scrims": []
+}

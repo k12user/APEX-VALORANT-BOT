@@ -2,6 +2,7 @@
 require("dotenv").config();
 
 const fs = require("fs");
+const path = require("path");
 const {
   Client,
   GatewayIntentBits,
@@ -33,7 +34,11 @@ const client = new Client({
 });
 
 const PREFIX = "APEX";
-const DATA_FILE = "./apex-data.json";
+// On Railway the data lives on the attached volume, which survives redeploys.
+const SEED_FILE = "./apex-data.json";
+const DATA_FILE = process.env.RAILWAY_VOLUME_MOUNT_PATH
+  ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, "apex-data.json")
+  : SEED_FILE;
 
 const COLORS = {
   red: 0xC00000,
@@ -93,6 +98,11 @@ const CHANNELS = {
 // ==========================================
 
 function loadData() {
+  // First start on an empty volume: carry over the existing records.
+  if (!fs.existsSync(DATA_FILE) && fs.existsSync(SEED_FILE)) {
+    fs.copyFileSync(SEED_FILE, DATA_FILE);
+  }
+
   if (!fs.existsSync(DATA_FILE)) {
     saveData({
       players: {},
